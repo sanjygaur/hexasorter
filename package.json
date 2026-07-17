@@ -1,0 +1,18 @@
+{
+  "name": "hexasort-phaser3",
+  "version": "1.0.0",
+  "description": "Simplified modular HexaSort game using Phaser 3 and Vite",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "phaser": "^3.87.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.15"
+  }
+}

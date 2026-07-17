@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HexaSort 3D - Modular Challenge</title>
+    <meta name="description" content="A simplified modular HexaSort puzzle game built with Phaser 3.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Sidebar Dashboard -->
+        <aside id="dashboard">
+            <header>
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-cubes"></i></span>
+                    <h1>HEXA<span>SORT</span></h1>
+                </div>
+                <p class="tagline">Stack, Merge, and Clear</p>
+            </header>
+
+            <!-- Stats Panel -->
+            <section class="panel stats-panel">
+                <div class="stat-group">
+                    <div class="stat-label"><i class="fa-solid fa-trophy text-gold"></i> High Score</div>
+                    <div id="high-score" class="stat-value">0</div>
+                </div>
+                
+                <div class="stat-group main-score-group">
+                    <div class="stat-label"><i class="fa-solid fa-star text-blue"></i> Score</div>
+                    <div id="score" class="stat-value">0</div>
+                </div>
+
+                <div class="level-progress-container">
+                    <div class="level-info">
+                        <span id="level-display">Level 1</span>
+                        <span id="level-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="level-progress" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Combo Indicator -->
+            <div id="combo-banner" class="combo-banner hidden">
+                <span class="combo-title"><i class="fa-solid fa-fire-flame-curved"></i> CASCADE</span>
+                <span id="combo-multiplier" class="combo-value">2x</span>
+            </div>
+
+            <!-- Rules Panel -->
+            <section class="panel instructions-panel">
+                <h2>Rules</h2>
+                <ul>
+                    <li><span class="step-num">1</span> Drag stacks onto the empty grid cells.</li>
+                    <li><span class="step-num">2</span> Adjacent tiles with the same top color merge together.</li>
+                    <li><span class="step-num">3</span> Accumulate <strong>5+ tiles</strong> of the same color to clear them!</li>
+                </ul>
+            </section>
+
+            <!-- Controls -->
+            <section class="panel controls-panel">
+                <button id="btn-restart" class="btn btn-primary">
+                    <i class="fa-solid fa-rotate-right"></i> Restart
+                </button>
+                <button id="btn-mute" class="btn btn-secondary">
+                    <i class="fa-solid fa-volume-high"></i> Mute
+                </button>
+            </section>
+        </aside>
+
+        <!-- Main Game Area -->
+        <main id="game-area">
+            <div id="game-canvas-container"></div>
+            
+            <!-- Game Over Screen -->
+            <div id="game-over-overlay" class="overlay hidden">
+                <div class="overlay-content">
+                    <span class="overlay-icon"><i class="fa-solid fa-skull-crossbones"></i></span>
+                    <h2>No More Moves!</h2>
+                    <p>The grid is full, and you've run out of legal placement options.</p>
+                    <div class="final-score-box">
+                        <div class="final-label">Final Score</div>
+                        <div id="final-score" class="final-value">0</div>
+                    </div>
+                    <button id="btn-play-again" class="btn btn-accent">
+                        <i class="fa-solid fa-play"></i> Play Again
+                    </button>
+                </div>
+            </div>
+
+            <!-- Welcome Screen -->
+            <div id="welcome-overlay" class="overlay">
+                <div class="overlay-content">
+                    <span class="overlay-icon welcome-icon"><i class="fa-solid fa-circle-play"></i></span>
+                    <h2>HexaSort Game</h2>
+                    <p>Welcome! Drag colored hexagons, stack them, match adjacent top colors, and clear rows to score big.</p>
+                    <button id="btn-start" class="btn btn-accent">
+                        <i class="fa-solid fa-play"></i> Start Game
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script entrypoint -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
